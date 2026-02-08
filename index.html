@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: #05070a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            overflow: hidden;
+        }
+
+        .background {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('When The Morning Glory Falls.jpg') no-repeat center center/cover;
+            filter: brightness(0.5);
+            z-index: -2;
+        }
+    
+ 
+        .player-card {
+            background: rgba(15, 20, 35, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            border: 1px solid rgba(255,255,255,0.15);
+            z-index: 10;
+        }
+
+        .lyrics-container {
+            height: 150px;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+    
+        #lyrics-es { 
+            font-size: 1.5em; 
+            font-weight: bold; 
+       
+            background: linear-gradient(to bottom, #d1d1ff, #a29bfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(162, 155, 254, 0.3);
+            margin-bottom: 15px;
+        }
+
+        #lyrics-jp { 
+            font-size: 0.9em; 
+            color: #74b9ff;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        audio { width: 100%; filter: invert(0.9); margin-top: 10px; }
+
+    
+        .petal {
+            position: absolute;
+            border-radius: 150% 0 150% 0;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            100% { transform: translateY(110vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+       
+        .star {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: white;
+            box-shadow: 0 0 10px white;
+            opacity: 0;
+            animation: shoot 3s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% { transform: translate(0,0) rotate(-35deg); opacity: 0; }
+            5% { opacity: 1; }
+            15% { transform: translate(-300px, 200px) rotate(-35deg); opacity: 0; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="player-card">
+    <h3 style="margin:0; font-size: 0.8rem; letter-spacing: 2px; opacity: 0.7;">ASAGAO NO CHIRU KORO NI</h3>
+    
+    <div class="lyrics-container">
+        <div id="lyrics-es">Cargando</div>
+        <div id="lyrics-jp">♪ . . .</div>
+    </div>
+
+    <audio id="audio-player" controls>
+        <source src="WTMGF.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+    const audio = document.getElementById('audio-player');
+    const lyrJp = document.getElementById('lyrics-jp');
+    const lyrEs = document.getElementById('lyrics-es');
+
+    const lyrics = [
+        { t: 11.94, jp: "Semi shigure ga boku no kokoro ni tsumetaku hibiku", es: "El canto de las cigarras resuena frío en mi corazón" },
+        { t: 20.18, jp: "Taiyou wo nurashite", es: "Empapando el sol" },
+        { t: 23.29, jp: "Nee zutto ima ga akaneiro de somari tsudzukereba", es: "Si este momento siguiera teñido de rojo..." },
+        { t: 31.75, jp: "Yuu mo shiawase darou", es: "...la tarde también sería feliz" },
+        { t: 39.56, jp: "Natsu ga iji wo haru hodo asebanye yuku", es: "Cuanto más el verano es terco, más sudo" },
+        { t: 46.13, jp: "Kono te ja kimi wo tsunagitomete okenai", es: "Con estas manos no puedo retenerte" },
+        { t: 52.05, jp: "Aa yoru ni wa kiete shimau no", es: "Ah, en la noche terminaré por desvanecerme" },
+        { t: 58.14, jp: "Koi ni yoku nita asagao no chiru koro ni", es: "Cuando cae la gloria de la mañana, tan parecida al amor" },
+        { t: 79.91, jp: "Mune no oku ga itai itai yo", es: "Me duele, me duele en lo profundo del pecho" },
+        { t: 85.47, jp: "Konna ni mo kyori wo kanjite iru no", es: "¿Acaso siento tanta distancia?" },
+        { t: 90.97, jp: "Nee ai wa ai de sore wa doyounami no you ni", es: "Oye, el amor es amor, y como un oleaje..." },
+        { t: 99.00, jp: "Boku no koe wo yurashiteta", es: "...hacía temblar mi voz" },
+        { t: 131.50, jp: "Umi wo daku natsudori ga futatabi minami e", es: "Las aves de verano regresan hacia el sur" },
+        { t: 137.84, jp: "Tobisaru no wo miteru koto shika dekinai", es: "No puedo hacer más que verlas partir" },
+        { t: 143.97, jp: "Aa kisetsu wa utsuriyuku mono", es: "Ah, las estaciones son cosas que transcurren" },
+        { t: 153.81, jp: "Natsu ga owaru mae ni kirei na sora e to", es: "Antes de que termine el verano, al cielo hermoso" },
+        { t: 160.53, jp: "Kureta kanashimi wo nagesutete shimaou", es: "Desechemos por completo la tristeza" },
+        { t: 166.56, jp: "Aa yoru ni wa fukai suzukaze ga namida wo kureta", es: "En la noche la fresca brisa me dio lágrimas" },
+        { t: 176.75, jp: "Asagao no chiru koro ni", es: "Cuando cae la gloria de la mañana" }
+    ];
+
+    audio.ontimeupdate = () => {
+        const line = lyrics.filter(l => audio.currentTime >= l.t).pop();
+        if (line) {
+            lyrEs.innerText = line.es;
+            lyrJp.innerText = line.jp;
+        }
+    };
+
+    function createPetal() {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        const colors = ['#a29bfe', '#74b9ff', '#d1d1ff'];
+        petal.style.width = Math.random() * 8 + 6 + 'px';
+        petal.style.height = petal.style.width;
+        petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = Math.random() * 2 + 4 + 's';
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 6000);
+    }
+
+    function createStar() {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.top = Math.random() * 30 + 'vh';
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 6000);
+    }
+
+    setInterval(createPetal, 450);
+    setInterval(createStar, 1000);
+</script>
+
+</body>
+</html>
